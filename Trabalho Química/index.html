@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QUIMILAB — Plataforma educacional interativa de Química abordando Cinética Química, Equilíbrio Químico e Equilíbrio Iônico da Água. Trabalho escolar do Instituto Federal.">
+  <meta name="keywords" content="Química, Cinética Química, Equilíbrio Químico, pH, pOH, Equilíbrio Iônico, ENEM, Educação">
+  <meta name="author" content="QUIMILAB">
+  <title>QUIMILAB — Química em Movimento</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚗️</text></svg>">
+</head>
+<body>
+
+<!-- Reading Progress Bar -->
+<div id="reading-progress"></div>
+
+<!-- Mobile Menu Overlay -->
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- Navigation Header -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-icon">⚗️</span>
+      QUIMI<span class="highlight">LAB</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero" class="active">Início</a></li>
+      <li><a href="#cinetica">Cinética</a></li>
+      <li><a href="#equilibrio">Equilíbrio</a></li>
+      <li><a href="#ph">pH e pOH</a></li>
+      <li><a href="#videos">Vídeos</a></li>
+      <li><a href="#enem">ENEM</a></li>
+      <li><a href="#quiz-revisao">Quiz</a></li>
+    </ul>
+    <div class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HERO SECTION ========== -->
+<section class="section" id="hero">
+  <div class="hero-bg-effects">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+  </div>
+  <canvas id="molecule-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-badge">⚗️ Instituto Federal — Trabalho de Química</div>
+    <h1 class="hero-title">
+      Entenda a Química por trás das <span class="gradient-text">Transformações</span>
+    </h1>
+    <p class="hero-subtitle">
+      Explore os conceitos de <strong>Cinética Química</strong>, <strong>Equilíbrio Químico</strong> e <strong>Equilíbrio Iônico da Água</strong> com explicações interativas, simulações e questões no estilo ENEM.
+    </p>
+    <div class="hero-buttons">
+      <a href="#cinetica" class="btn btn-primary">🔬 Cinética Química</a>
+      <a href="#equilibrio" class="btn btn-secondary">⚖️ Equilíbrio Químico</a>
+      <a href="#ph" class="btn btn-secondary">🧪 pH e pOH</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TOPIC CARDS ========== -->
+<section class="section" id="topicos" style="padding-top: 60px;">
+  <div class="container">
+    <div class="topics-grid reveal">
+      <!-- Card 1: Cinética -->
+      <div class="card" onclick="location.href='#cinetica'" style="cursor:pointer;">
+        <div class="card-icon" style="background: rgba(59, 130, 246, 0.1); border-color: rgba(59, 130, 246, 0.25);">⚡</div>
+        <h3 class="card-title">Cinética Química</h3>
+        <p class="card-text">Estude a velocidade das reações, a teoria das colisões e os fatores que aceleram ou retardam as transformações químicas.</p>
+        <a href="#cinetica" class="btn btn-sm btn-secondary">Explorar →</a>
+      </div>
+      <!-- Card 2: Equilíbrio -->
+      <div class="card" onclick="location.href='#equilibrio'" style="cursor:pointer;">
+        <div class="card-icon" style="background: rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.25);">⚖️</div>
+        <h3 class="card-title">Equilíbrio Químico</h3>
+        <p class="card-text">Compreenda as reações reversíveis, o equilíbrio dinâmico e como alterações nas condições deslocam o equilíbrio.</p>
+        <a href="#equilibrio" class="btn btn-sm btn-secondary">Explorar →</a>
+      </div>
+      <!-- Card 3: pH -->
+      <div class="card" onclick="location.href='#ph'" style="cursor:pointer;">
+        <div class="card-icon" style="background: rgba(20, 184, 166, 0.1); border-color: rgba(20, 184, 166, 0.25);">🧪</div>
+        <h3 class="card-title">Equilíbrio Iônico e pH</h3>
+        <p class="card-text">Entenda a autoionização da água, a escala de pH e a classificação de substâncias em ácidas, neutras ou básicas.</p>
+        <a href="#ph" class="btn btn-sm btn-secondary">Explorar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== IMPORTÂNCIA DA QUÍMICA ========== -->
+<section class="section" id="importancia" style="padding-top: 40px;">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-badge">🌍 Por que estudar?</span>
+      <h2 class="section-title">A Química está em <span class="gradient-text">tudo</span></h2>
+      <p class="section-subtitle">Da digestão dos alimentos à fabricação de medicamentos, a Química explica os fenômenos que transformam o mundo ao nosso redor.</p>
+    </div>
+    <div class="importance-grid reveal">
+      <div class="card importance-card">
+        <div class="importance-icon">🏥</div>
+        <h4>Saúde e Medicina</h4>
+        <p>A cinética química é essencial para entender como os medicamentos agem no corpo e por que precisam ser tomados em horários específicos.</p>
+      </div>
+      <div class="card importance-card">
+        <div class="importance-icon">🏭</div>
+        <h4>Indústria</h4>
+        <p>O equilíbrio químico é usado para otimizar a produção industrial, como na síntese de amônia pelo processo Haber-Bosch.</p>
+      </div>
+      <div class="card importance-card">
+        <div class="importance-icon">🌱</div>
+        <h4>Meio Ambiente</h4>
+        <p>O pH da chuva, dos rios e dos solos influencia diretamente a vida dos seres vivos e o equilíbrio dos ecossistemas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== CINÉTICA QUÍMICA ========== -->
+<section class="section" id="cinetica">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-badge">⚡ Módulo 1</span>
+      <h2 class="section-title">Cinética <span class="gradient-text">Química</span></h2>
+      <p class="section-subtitle">A Cinética Química estuda a velocidade das reações e os fatores que a influenciam.</p>
+    </div>
+
+    <!-- Conceito -->
+    <div class="content-block reveal">
+      <h3><span class="icon">📖</span> O que é Cinética Química?</h3>
+      <p>A <strong>Cinética Química</strong> é o ramo da Química que estuda a <strong>velocidade</strong> (ou taxa) com que as reações químicas acontecem e os fatores que podem alterar essa velocidade.</p>
+      <p>A velocidade de uma reação mede a rapidez com que os reagentes são consumidos ou os produtos são formados. Ela é expressa geralmente pela variação da concentração de uma substância ao longo do tempo:</p>
+      <div class="equation">v = |Δ[concentração]| / Δt</div>
+      <p>Onde <strong>v</strong> é a velocidade da reação, <strong>Δ[concentração]</strong> é a variação na concentração de um reagente ou produto e <strong>Δt</strong> é o intervalo de tempo.</p>
+      <div class="example-box">
+        <span class="example-icon">💡</span>
+        <div>
+          <p><strong>Exemplo cotidiano:</strong> O amadurecimento de uma fruta é uma reação química lenta. Já a queima de um palito de fósforo é uma reação rápida. Ambas são reações químicas, mas ocorrem em velocidades muito diferentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Teoria das Colisões -->
+    <div class="content-block reveal">
+      <h3><span class="icon">💥</span> Teoria das Colisões e Energia de Ativação</h3>
+      <p>Para que uma reação química aconteça, as moléculas dos reagentes precisam <strong>colidir entre si</strong>. No entanto, nem toda colisão resulta em uma reação — é necessário que:</p>
+      <p>1. As moléculas colidam com <strong>orientação geométrica adequada</strong>.</p>
+      <p>2. A colisão ocorra com <strong>energia suficiente</strong>, chamada de <strong>energia de ativação (Ea)</strong>.</p>
+      <p>A <strong>energia de ativação</strong> é a energia mínima que as moléculas reagentes precisam ter para que a colisão seja efetiva e inicie a transformação química. Quanto maior a energia de ativação, mais difícil é para a reação acontecer espontaneamente.</p>
+      <div class="example-box">
+        <span class="example-icon">💡</span>
+        <div>
+          <p><strong>Exemplo cotidiano:</strong> Para acender um fósforo, você precisa riscar na caixa. O atrito fornece a energia de ativação necessária para iniciar a combustão. Sem esse "empurrão" inicial de energia, o fósforo não se acende sozinho.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fator: Temperatura -->
+    <div class="content-block reveal">
+      <h3><span class="icon">🌡️</span> Influência da Temperatura</h3>
+      <p>O aumento da temperatura <strong>aumenta a energia cinética</strong> das moléculas, fazendo com que elas se movam mais rapidamente. Isso resulta em:</p>
+      <p>• Maior número de colisões por unidade de tempo.</p>
+      <p>• Maior proporção de colisões com energia igual ou superior à energia de ativação.</p>
+      <p>Como regra geral (regra de Van't Hoff), um aumento de <strong>10 °C</strong> na temperatura pode <strong>dobrar ou triplicar</strong> a velocidade de muitas reações.</p>
+      <div class="example-box">
+        <span class="example-icon">💡</span>
+        <div>
+          <p><strong>Exemplo cotidiano:</strong> Alimentos estragam mais rápido fora da geladeira porque, em temperatura ambiente mais alta, as reações de decomposição são aceleradas. Na geladeira, a baixa temperatura retarda essas reações.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fator: Concentração -->
+    <div class="content-block reveal">
+      <h3><span class="icon">🧫</span> Influência da Concentração dos Reagentes</h3>
+      <p>Quanto maior a <strong>concentração dos reagentes</strong>, maior o número de moléculas presentes no mesmo volume. Isso significa:</p>
+      <p>• Mais moléculas disponíveis para colidir.</p>
+      <p>• Maior frequência de colisões efetivas.</p>
+      <p>• Consequentemente, <strong>maior velocidade</strong> de reação.</p>
+      <div class="example-box">
+        <span class="example-icon">💡</span>
+        <div>
+          <p><strong>Exemplo cotidiano:</strong> Soprar as brasas de uma churrasqueira aumenta a concentração de O₂ ao redor do carvão, fazendo a combustão ocorrer mais intensamente — as brasas ficam mais vermelhas e quentes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fator: Superfície de Contato -->
+    <div class="content-block reveal">
+      <h3><span class="icon">🔲</span> Influência da Superfície de Contato</h3>
+      <p>Quanto mais <strong>dividido</strong> (fragmentado) estiver um reagente sólido, maior será a área de sua superfície exposta ao outro reagente. Isso aumenta o número de pontos onde as colisões podem ocorrer.</p>
+      <p>Reagentes em pó reagem mais rapidamente do que reagentes em blocos ou pedaços grandes, pois a área superficial é muito maior.</p>
+      <div class="example-box">
+        <span class="example-icon">💡</span>
+        <div>
+          <p><strong>Exemplo cotidiano:</strong> Um comprimido efervescente triturado dissolve muito mais rápido em água do que um comprimido inteiro. A fragmentação aumenta enormemente a superfície de contato com a água.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fator: Pressão -->
+    <div class="content-block reveal">
+      <h3><span class="icon">⬆️</span> Influência da Pressão (Sistemas Gasosos)</h3>
+      <p>Em reações que envolvem <strong>reagentes gasosos</strong>, o aumento da pressão comprime as moléculas em um volume menor. Isso tem efeito semelhante ao aumento de concentração:</p>
+      <p>• Moléculas mais próximas umas das outras.</p>
+      <p>• Maior frequência de colisões.</p>
+      <p>• Maior velocidade de reação.</p>
+      <p>Esse fator é relevante apenas para sistemas gasosos. Em líquidos e sólidos, a variação de pressão praticamente não afeta a velocidade.</p>
+      <div class="example-box">
+        <span class="example-icon">💡</span>
+        <div>
+          <p><strong>Exemplo cotidiano:</strong> Em uma panela de pressão, o aumento da pressão interna eleva a temperatura de ebulição da água, permitindo que os alimentos cozinhem mais rápido.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fator: Catalisadores -->
+    <div class="content-block reveal">
+      <h3><span class="icon">⚡</span> Influência dos Catalisadores</h3>
+      <p>Um <strong>catalisador</strong> é uma substância que <strong>aumenta a velocidade</strong> de uma reação sem ser consumida permanentemente no processo. Ele funciona oferecendo um <strong>caminho alternativo</strong> com energia de ativação menor.</p>
+      <p>Com menor energia de ativação, mais colisões passam a ser efetivas, e a reação acontece mais rapidamente.</p>
+      <p>Catalisadores são específicos: cada catalisador funciona apenas para determinadas reações.</p>
+      <div class="example-box">
+        <span class="example-icon">💡</span>
+        <div>
+          <p><strong>Exemplo cotidiano:</strong> O catalisador dos automóveis converte gases tóxicos (CO e NOₓ) em substâncias menos nocivas (CO₂ e N₂) antes que os gases saiam pelo escapamento. Sem o catalisador, essas conversões seriam extremamente lentas.</p>
+        </div>
+      </div>
+      <div class="info-box">
+        <span class="info-icon">ℹ️</span>
+        <div>
+          <p>As enzimas são catalisadores biológicos. No corpo humano, reações que levariam anos para ocorrer acontecem em frações de segundo graças à ação enzimática.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Simulação Interativa de Partículas -->
+    <div class="demo-container reveal">
+      <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
+        <span class="icon" style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);font-size:1.1rem;flex-shrink:0;">🎮</span>
+        Simulação Interativa: Colisões entre Partículas
+      </h3>
+      <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.93rem;">
+        Ajuste a temperatura e a concentração para observar como esses fatores afetam a frequência de colisões efetivas entre os reagentes A e B. Colisões efetivas aparecem em <span style="color: #fbbf24; font-weight: 600;">amarelo</span>.
+      </p>
+
+      <div class="demo-canvas-wrapper">
+        <canvas id="particle-demo-canvas"></canvas>
+      </div>
+
+      <div class="demo-controls">
+        <div class="demo-control-group">
+          <label>🌡️ Temperatura</label>
+          <input type="range" id="temp-slider" min="10" max="200" value="50">
+          <div class="value-display" id="temp-value">50°C</div>
+        </div>
+        <div class="demo-control-group">
+          <label>🧫 Concentração</label>
+          <input type="range" id="conc-slider" min="10" max="80" value="30">
+          <div class="value-display" id="conc-value">30 partículas</div>
+        </div>
+        <div class="demo-control-group" style="text-align: center; min-width: 120px; flex: 0;">
+          <label>💥 Colisões (3s)</label>
+          <div class="value-display" id="collision-counter" style="font-size: 1.8rem; font-weight: 800; color: var(--cyan-light);">0</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== EQUILÍBRIO QUÍMICO ========== -->
+<section class="section" id="equilibrio">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-badge">⚖️ Módulo 2</span>
+      <h2 class="section-title">Equilíbrio <span class="gradient-text">Químico</span></h2>
+      <p class="section-subtitle">Quando as reações direta e inversa ocorrem simultaneamente com a mesma velocidade.</p>
+    </div>
+
+    <!-- Reações Reversíveis -->
+    <div class="content-block reveal">
+      <h3><span class="icon">🔄</span> Reações Reversíveis</h3>
+      <p>Muitas reações químicas são <strong>reversíveis</strong>, ou seja, os produtos formados podem reagir entre si para regenerar os reagentes originais. Nessas reações, há dois processos simultâneos:</p>
+      <p><strong>Reação direta (→):</strong> reagentes se transformam em produtos.</p>
+      <p><strong>Reação inversa (←):</strong> produtos se transformam de volta em reagentes.</p>
+      <p>Representamos as reações reversíveis com uma dupla seta:</p>
+      <div class="equation">A + B ⇌ C + D</div>
+      <div class="example-box">
+        <span class="example-icon">💡</span>
+        <div>
+          <p><strong>Exemplo:</strong> A reação de decomposição do carbonato de cálcio (CaCO₃) em cal viva (CaO) e gás carbônico (CO₂) é reversível em um sistema fechado: CaCO₃(s) ⇌ CaO(s) + CO₂(g)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Equilíbrio Dinâmico -->
+    <div class="content-block reveal">
+      <h3><span class="icon">⚖️</span> Equilíbrio Químico Dinâmico</h3>
+      <p>O <strong>equilíbrio químico</strong> é atingido quando a <strong>velocidade da reação direta</strong> se torna <strong>igual à velocidade da reação inversa</strong>.</p>
+      <p>É importante entender que o equilíbrio é <strong>dinâmico</strong>: ambas as reações continuam ocorrendo, mas como ocorrem na mesma velocidade, as <strong>concentrações dos reagentes e produtos permanecem constantes</strong> ao longo do tempo (não necessariamente iguais, mas constantes).</p>
+      <div class="equation">v<sub>direta</sub> = v<sub>inversa</sub> → Equilíbrio químico</div>
+      <p>O equilíbrio não significa que as reações pararam — elas continuam acontecendo, mas sem alterar as proporções no sistema.</p>
+
+      <!-- Diagrama de Equilíbrio -->
+      <div class="equilibrium-diagram">
+        <h4 style="font-family: var(--font-display); font-weight: 600; margin-bottom: 16px; color: var(--text-secondary); font-size: 0.95rem;">Gráfico: Velocidades das reações direta e inversa ao longo do tempo</h4>
+        <canvas id="equilibrium-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Princípio de Le Chatelier -->
+    <div class="content-block reveal">
+      <h3><span class="icon">📐</span> Princípio de Le Chatelier</h3>
+      <p>O <strong>Princípio de Le Chatelier</strong> afirma que, quando um sistema em equilíbrio é submetido a uma <strong>perturbação</strong> (mudança de concentração, temperatura ou pressão), ele se desloca no sentido que tende a <strong>minimizar essa perturbação</strong>, reestabelecendo um novo estado de equilíbrio.</p>
+
+      <h4 style="font-family: var(--font-display); font-weight: 600; margin: 24px 0 12px; color: var(--text-primary); font-size: 1.05rem;">🧪 Efeito da Concentração</h4>
+      <p>• <strong>Aumentar a concentração de reagentes:</strong> desloca o equilíbrio para a direita (favorece produtos).</p>
+      <p>• <strong>Aumentar a concentração de produtos:</strong> desloca o equilíbrio para a esquerda (favorece reagentes).</p>
+      <p>• <strong>Remover reagentes ou produtos:</strong> desloca o equilíbrio no sentido de repor a substância removida.</p>
+
+      <h4 style="font-family: var(--font-display); font-weight: 600; margin: 24px 0 12px; color: var(--text-primary); font-size: 1.05rem;">🌡️ Efeito da Temperatura</h4>
+      <p>• <strong>Aumento de temperatura:</strong> favorece a reação endotérmica (que absorve calor).</p>
+      <p>• <strong>Diminuição de temperatura:</strong> favorece a reação exotérmica (que libera calor).</p>
+      <p>A temperatura é o único fator que altera tanto a posição do equilíbrio quanto o valor da constante de equilíbrio (Kc ou Kp).</p>
+
+      <h4 style="font-family: var(--font-display); font-weight: 600; margin: 24px 0 12px; color: var(--text-primary); font-size: 1.05rem;">⬆️ Efeito da Pressão</h4>
+      <p>• <strong>Aumento de pressão:</strong> desloca o equilíbrio para o lado com menor número de mols de gás (menor volume).</p>
+      <p>• <strong>Diminuição de pressão:</strong> desloca para o lado com maior número de mols de gás.</p>
+      <p>Se o número de mols gasosos for igual em ambos os lados, a pressão <strong>não desloca</strong> o equilíbrio.</p>
+
+      <div class="info-box">
+        <span class="info-icon">⚡</span>
+        <div>
+          <p><strong>E o catalisador?</strong> O catalisador <strong>NÃO desloca</strong> o equilíbrio. Ele acelera igualmente as reações direta e inversa, fazendo o sistema atingir o equilíbrio mais rapidamente, mas sem alterar a proporção entre reagentes e produtos no equilíbrio.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Le Chatelier Interactive -->
+    <div class="demo-container reveal">
+      <h3 style="font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
+        <span class="icon" style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);font-size:1.1rem;flex-shrink:0;">🎮</span>
+        Simulação: Deslocamento do Equilíbrio
+      </h3>
+      <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.93rem;">
+        Clique nos botões para ver como cada perturbação afeta o equilíbrio de acordo com o Princípio de Le Chatelier.
+      </p>
+      <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.85rem;">
+        Considere a reação genérica: <span style="font-family: var(--font-mono); color: var(--cyan-light);">A(g) + B(g) ⇌ C(g) &nbsp;&nbsp; ΔH &lt; 0 (exotérmica no sentido direto)</span>
+      </p>
+
+      <div class="le-chatelier-demo">
+        <button class="le-chatelier-btn" data-action="add-reagent">
+          <div class="lc-icon">➕</div>
+          <div class="lc-label">Adicionar Reagente</div>
+        </button>
+        <button class="le-chatelier-btn" data-action="remove-product">
+          <div class="lc-icon">➖</div>
+          <div class="lc-label">Remover Produto</div>
+        </button>
+        <button class="le-chatelier-btn" data-action="increase-temp">
+          <div class="lc-icon">🌡️</div>
+          <div class="lc-label">Aumentar Temperatura</div>
+        </button>
+        <button class="le-chatelier-btn" data-action="decrease-temp">
+          <div class="lc-icon">❄️</div>
+          <div class="lc-label">Diminuir Temperatura</div>
+        </button>
+        <button class="le-chatelier-btn" data-action="increase-pressure">
+          <div class="lc-icon">⬆️</div>
+          <div class="lc-label">Aumentar Pressão</div>
+        </button>
+        <button class="le-chatelier-btn" data-action="add-catalyst">
+          <div class="lc-icon">⚡</div>
+          <div class="lc-label">Adicionar Catalisador</div>
+        </button>
+      </div>
+
+      <div class="le-chatelier-result" id="le-chatelier-result"></div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== EQUILÍBRIO IÔNICO E pH ========== -->
+<section class="section" id="ph">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-badge">🧪 Módulo 3</span>
+      <h2 class="section-title">Equilíbrio Iônico da Água e <span class="gradient-text">pH</span></h2>
+      <p class="section-subtitle">Entenda a autoionização da água, a escala de pH e como classificar substâncias como ácidas, neutras ou básicas.</p>
+    </div>
+
+    <!-- Autoionização -->
+    <div class="content-block reveal">
+      <h3><span class="icon">💧</span> Autoionização da Água</h3>
+      <p>A água pura, mesmo sem nenhuma substância dissolvida, conduz uma pequena corrente elétrica. Isso ocorre porque as moléculas de água reagem entre si em um equilíbrio chamado de <strong>autoionização</strong> (ou autoprotólise):</p>
+      <div class="equation">H₂O(l) + H₂O(l) ⇌ H₃O⁺(aq) + OH⁻(aq)</div>
+      <p>Nessa reação, uma molécula de água atua como <strong>ácido</strong> (doa um próton H⁺) e outra como <strong>base</strong> (recebe o próton), formando os íons:</p>
+      <p>• <strong>H₃O⁺</strong> (íon hidrônio) — responsável pelo caráter ácido.</p>
+      <p>• <strong>OH⁻</strong> (íon hidróxido) — responsável pelo caráter básico.</p>
+      <p>A 25 °C, o produto iônico da água é:</p>
+      <div class="equation">Kw = [H₃O⁺] × [OH⁻] = 1,0 × 10⁻¹⁴</div>
+      <p>Na água pura a 25 °C, as concentrações de H₃O⁺ e OH⁻ são iguais: [H₃O⁺] = [OH⁻] = 1,0 × 10⁻⁷ mol/L.</p>
+    </div>
+
+    <!-- pH e pOH -->
+    <div class="content-block reveal">
+      <h3><span class="icon">📊</span> Conceitos de pH e pOH</h3>
+      <p>O <strong>pH</strong> (potencial hidrogeniônico) é uma grandeza que indica a <strong>acidez ou basicidade</strong> de uma solução de forma mais prática, usando uma escala logarítmica:</p>
+      <div class="equation">pH = −log[H₃O⁺]</div>
+      <p>De forma análoga, o <strong>pOH</strong> mede a concentração de íons hidróxido:</p>
+      <div class="equation">pOH = −log[OH⁻]</div>
+      <p>A 25 °C, existe uma relação fundamental:</p>
+      <div class="equation">pH + pOH = 14</div>
+      <p>Isso significa que, a essa temperatura, se você conhece o pH, pode facilmente encontrar o pOH (e vice-versa).</p>
+    </div>
+
+    <!-- Escala de pH -->
+    <div class="content-block reveal">
+      <h3><span class="icon">🌈</span> Escala de pH</h3>
+      <p>A escala de pH normalmente vai de <strong>0 a 14</strong> (a 25 °C):</p>
+      <p>• <strong>pH &lt; 7:</strong> solução <strong>ácida</strong> — [H₃O⁺] > [OH⁻]</p>
+      <p>• <strong>pH = 7:</strong> solução <strong>neutra</strong> — [H₃O⁺] = [OH⁻]</p>
+      <p>• <strong>pH &gt; 7:</strong> solução <strong>básica</strong> (ou alcalina) — [H₃O⁺] < [OH⁻]</p>
+      <p>Quanto menor o pH, maior a concentração de H₃O⁺ e mais ácida é a solução. Quanto maior o pH, maior a concentração de OH⁻ e mais básica é a solução.</p>
+      <p>A escala é logarítmica: cada unidade de pH representa uma diferença de <strong>10 vezes</strong> na concentração de H₃O⁺.</p>
+
+      <!-- Escala interativa -->
+      <div class="ph-scale-container" style="margin-top: 32px;">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; text-align: center;">Passe o mouse sobre cada valor para ver exemplos de substâncias</p>
+        <div class="ph-scale">
+          <div class="ph-segment" data-ph="0" style="background: #dc2626;">0</div>
+          <div class="ph-segment" data-ph="1" style="background: #e03a20;">1</div>
+          <div class="ph-segment" data-ph="2" style="background: #e54f1a;">2</div>
+          <div class="ph-segment" data-ph="3" style="background: #ea6414;">3</div>
+          <div class="ph-segment" data-ph="4" style="background: #f59e0b;">4</div>
+          <div class="ph-segment" data-ph="5" style="background: #c9a20a;">5</div>
+          <div class="ph-segment" data-ph="6" style="background: #84cc16;">6</div>
+          <div class="ph-segment" data-ph="7" style="background: #22c55e;">7</div>
+          <div class="ph-segment" data-ph="8" style="background: #0d9488;">8</div>
+          <div class="ph-segment" data-ph="9" style="background: #0891b2;">9</div>
+          <div class="ph-segment" data-ph="10" style="background: #2563eb;">10</div>
+          <div class="ph-segment" data-ph="11" style="background: #4338ca;">11</div>
+          <div class="ph-segment" data-ph="12" style="background: #6d28d9;">12</div>
+          <div class="ph-segment" data-ph="13" style="background: #7e22ce;">13</div>
+          <div class="ph-segment" data-ph="14" style="background: #9333ea;">14</div>
+        </div>
+        <div class="ph-labels">
+          <span>← Ácido</span>
+          <span>Neutro</span>
+          <span>Básico →</span>
+        </div>
+        <div id="ph-tooltip" style="display: none; background: var(--navy-600); border: 1px solid var(--glass-border); padding: 10px 16px; border-radius: 8px; color: var(--text-primary); font-size: 0.9rem; text-align: center; margin-top: 12px; transition: all 0.2s;"></div>
+      </div>
+    </div>
+
+    <!-- Exemplos de pH -->
+    <div class="content-block reveal">
+      <h3><span class="icon">🏷️</span> Exemplos de Substâncias e seus pH Aproximados</h3>
+      <p>Os valores de pH a seguir são <strong>aproximados</strong> e podem variar conforme a composição, concentração e marca do produto.</p>
+
+      <div class="ph-examples">
+        <div class="ph-example-card">
+          <span class="ph-example-icon">🍋</span>
+          <div class="ph-example-info">
+            <h4>Suco de Limão</h4>
+            <span class="ph-value ph-acid">pH ≈ 2,0</span>
+            <p>Fortemente ácido, devido ao ácido cítrico. Pode corroer esmalte dentário com exposição prolongada.</p>
+          </div>
+        </div>
+        <div class="ph-example-card">
+          <span class="ph-example-icon">🫗</span>
+          <div class="ph-example-info">
+            <h4>Vinagre</h4>
+            <span class="ph-value ph-acid">pH ≈ 2,5–3,0</span>
+            <p>Contém ácido acético (CH₃COOH). Usado na culinária e como conservante natural.</p>
+          </div>
+        </div>
+        <div class="ph-example-card">
+          <span class="ph-example-icon">☕</span>
+          <div class="ph-example-info">
+            <h4>Café</h4>
+            <span class="ph-value ph-acid">pH ≈ 5,0</span>
+            <p>Levemente ácido. A acidez varia conforme o tipo de grão, a torra e o método de preparo.</p>
+          </div>
+        </div>
+        <div class="ph-example-card">
+          <span class="ph-example-icon">🥛</span>
+          <div class="ph-example-info">
+            <h4>Leite</h4>
+            <span class="ph-value ph-acid">pH ≈ 6,5</span>
+            <p>Geralmente levemente ácido, devido à presença do ácido lático. O pH varia conforme a frescura e o processamento.</p>
+          </div>
+        </div>
+        <div class="ph-example-card">
+          <span class="ph-example-icon">💧</span>
+          <div class="ph-example-info">
+            <h4>Água Pura</h4>
+            <span class="ph-value ph-neutral">pH = 7,0</span>
+            <p>Neutra em condições usuais (25 °C). Na prática, a água da torneira pode ter pH ligeiramente diferente por conter sais dissolvidos.</p>
+          </div>
+        </div>
+        <div class="ph-example-card">
+          <span class="ph-example-icon">🧂</span>
+          <div class="ph-example-info">
+            <h4>Bicarbonato de Sódio</h4>
+            <span class="ph-value ph-basic">pH ≈ 8,5</span>
+            <p>Solução básica. É usado como antiácido estomacal e em receitas culinárias para fazer massas crescerem.</p>
+          </div>
+        </div>
+        <div class="ph-example-card">
+          <span class="ph-example-icon">🧼</span>
+          <div class="ph-example-info">
+            <h4>Sabonetes</h4>
+            <span class="ph-value ph-basic">pH ≈ 9,0–10,0</span>
+            <p>A classificação varia conforme a formulação. Sabonetes tradicionais são geralmente básicos; os "neutros" têm pH próximo ao da pele (~5,5).</p>
+          </div>
+        </div>
+        <div class="ph-example-card">
+          <span class="ph-example-icon">🧹</span>
+          <div class="ph-example-info">
+            <h4>Produtos de Limpeza</h4>
+            <span class="ph-value ph-basic">pH ≈ 11,0–13,0</span>
+            <p>A classificação varia conforme a composição. Desengordurantes e água sanitária são geralmente bastante básicos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aviso de Segurança -->
+    <div class="safety-alert reveal">
+      <span class="alert-icon">⚠️</span>
+      <div>
+        <h4>Aviso de Segurança — NUNCA misture!</h4>
+        <p><strong>Nunca misture água sanitária (hipoclorito de sódio) com ácidos</strong> (como vinagre ou ácido muriático) ou com <strong>amônia</strong>. Essas misturas produzem gases tóxicos extremamente perigosos, como cloro gasoso (Cl₂) ou cloraminas, que podem causar irritação grave nas vias respiratórias, queimaduras químicas e até risco de morte. Sempre use produtos de limpeza separadamente e em ambientes bem ventilados.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== VÍDEOS ========== -->
+<section class="section" id="videos">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-badge">🎬 Vídeos</span>
+      <h2 class="section-title">Experimentos e Química no <span class="gradient-text">Cotidiano</span></h2>
+      <p class="section-subtitle">Assista aos nossos vídeos de experimentos práticos e observações da Química presente no dia a dia.</p>
+    </div>
+
+    <div class="videos-grid reveal">
+      <!-- Vídeo 1: Experimento -->
+      <div class="video-card" id="video-experimento">
+        <div class="video-placeholder">
+          <div class="placeholder-illustration">🔬</div>
+          <div class="play-icon">▶</div>
+          <span class="placeholder-text">Vídeo em breve</span>
+        </div>
+        <div class="video-embed-container" style="display:none;"></div>
+        <div class="video-card-body">
+          <h3 class="video-title">Experimento de Química</h3>
+          <p class="video-subtitle">Veja a Química acontecendo na prática</p>
+          <p class="video-desc-label">📋 Descrição do Experimento</p>
+          <p class="video-desc">Descrição do experimento será adicionada aqui.</p>
+          <p class="video-desc-label">🔍 Resultados e Conceito Químico</p>
+          <p class="video-explicacao">A explicação dos resultados e do conceito químico demonstrado será adicionada após a gravação.</p>
+        </div>
+      </div>
+
+      <!-- Vídeo 2: Cotidiano -->
+      <div class="video-card" id="video-cotidiano">
+        <div class="video-placeholder">
+          <div class="placeholder-illustration">🌍</div>
+          <div class="play-icon">▶</div>
+          <span class="placeholder-text">Vídeo em breve</span>
+        </div>
+        <div class="video-embed-container" style="display:none;"></div>
+        <div class="video-card-body">
+          <h3 class="video-title">A Química ao Nosso Redor</h3>
+          <p class="video-subtitle">Descubra a ciência presente no dia a dia</p>
+          <p class="video-desc-label">📋 Fenômeno Observado</p>
+          <p class="video-desc">Descrição do fenômeno observado será adicionada aqui.</p>
+          <p class="video-desc-label">🔍 Explicação Química</p>
+          <p class="video-explicacao">A explicação química será adicionada após a gravação.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box reveal" style="margin-top: 32px;">
+      <span class="info-icon">📌</span>
+      <div>
+        <p><strong>Regra do trabalho:</strong> Se o experimento prático aborda Cinética Química, o vídeo de observação do cotidiano aborda Equilíbrio Químico ou pH, e vice-versa. Os vídeos serão adicionados após a gravação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== DE OLHO NO ENEM ========== -->
+<section class="section" id="enem">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-badge">🏛️ Banco Histórico Oficial</span>
+      <h2 class="section-title">De Olho no <span class="gradient-text">ENEM</span></h2>
+      <p class="section-subtitle">Pratique com questões <strong>100% reais</strong> já aplicadas em edições oficiais do Exame Nacional do Ensino Médio (INEP). Selecione uma alternativa e clique em <strong>"Conferir resposta"</strong> para verificar seu desempenho, acessar o gabarito oficial e ler a resolução comentada com a justificativa científica de cada alternativa.</p>
+    </div>
+
+    <!-- Filtro Interativo por Categorias -->
+    <div class="enem-filter-container reveal">
+      <div class="enem-tabs" role="tablist" aria-label="Filtrar questões do ENEM por conteúdo">
+        <button type="button" class="enem-tab active" data-filter="all" role="tab" aria-selected="true" id="tab-all">
+          <span class="tab-icon">📚</span> Todas as Questões <span class="tab-count">4</span>
+        </button>
+        <button type="button" class="enem-tab" data-filter="cinetica" role="tab" aria-selected="false" id="tab-cinetica">
+          <span class="tab-icon">⚡</span> Cinética Química no ENEM <span class="tab-count">2</span>
+        </button>
+        <button type="button" class="enem-tab" data-filter="equilibrio" role="tab" aria-selected="false" id="tab-equilibrio">
+          <span class="tab-icon">⚖️</span> Equilíbrio Químico no ENEM <span class="tab-count">2</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CATEGORIA 1: CINÉTICA QUÍMICA NO ENEM      -->
+    <!-- ========================================== -->
+    <div class="quiz-category-group" data-group="cinetica">
+      <div class="quiz-category-header reveal">
+        <div class="category-header-title">
+          <span class="category-icon">⚡</span>
+          <h3>Cinética Química no ENEM</h3>
+        </div>
+        <span class="category-badge">2 Questões Oficiais Verificadas</span>
+      </div>
+
+      <!-- Questão 1 — ENEM 2020 (Superfície de Contato e Nanotecnologia) -->
+      <div class="quiz-card reveal" data-correct="D" data-category="cinetica" id="enem-q1">
+        <div class="quiz-meta">
+          <span class="quiz-badge badge-official">🏛️ INEP — ENEM 2020</span>
+          <span class="quiz-meta-tag">📘 Caderno 7 - Azul | Questão 110</span>
+          <span class="quiz-meta-tag">⚡ Superfície de Contato e Catálise</span>
+        </div>
+        <div class="quiz-question">
+          <p>A nanotecnologia pode ser caracterizada quando os compostos estão na ordem de milionésimos de milímetros, como na utilização de nanomateriais catalíticos nos processos industriais. O uso desses materiais aumenta a eficiência da produção, consome menos energia e gera menores quantidades de resíduos. O sucesso dessa aplicação tecnológica muitas vezes está relacionado ao aumento da velocidade da reação química envolvida.</p>
+          <p class="question-prompt">O êxito da aplicação dessa tecnologia é por causa da realização de reações químicas que ocorrem em condições de:</p>
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-option="A" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">A</span>
+            <span class="option-text">alta pressão.</span>
+          </div>
+          <div class="quiz-option" data-option="B" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">B</span>
+            <span class="option-text">alta temperatura.</span>
+          </div>
+          <div class="quiz-option" data-option="C" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">C</span>
+            <span class="option-text">excesso de reagentes.</span>
+          </div>
+          <div class="quiz-option" data-option="D" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">D</span>
+            <span class="option-text">maior superfície de contato.</span>
+          </div>
+          <div class="quiz-option" data-option="E" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">E</span>
+            <span class="option-text">elevada energia de ativação.</span>
+          </div>
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn-check-quiz" disabled>
+            <span class="btn-check-icon">✓</span> Conferir resposta
+          </button>
+          <span class="quiz-select-hint">Selecione uma alternativa acima para conferir</span>
+        </div>
+        <div class="quiz-feedback">
+          <div class="feedback-status-box">
+            <div class="feedback-header-row">
+              <span class="feedback-icon"></span>
+              <h4 class="feedback-title"></h4>
+            </div>
+            <div class="feedback-official-answer">
+              <span class="official-pill">Gabarito Oficial INEP:</span> <strong>Alternativa D (maior superfície de contato)</strong>
+            </div>
+          </div>
+          
+          <div class="feedback-content">
+            <div class="feedback-section">
+              <h5>📖 Resolução Comentada</h5>
+              <p>O conceito central abordado nesta questão é a relação entre <strong>dimensão nanométrica</strong> e a <strong>velocidade das transformações químicas</strong>. Na escala nanométrica (da ordem de 10⁻⁹ metros), a proporção entre a área superficial de uma partícula e a sua massa total cresce exponencialmente. Quando um material sólido catalítico é fragmentado em nanopartículas, um número extraordinariamente maior de átomos ou sítios ativos fica livre e exposto na interface exterior, permitindo que as moléculas dos reagentes colidam com o catalisador com muito mais frequência por segundo. Assim, a velocidade da reação aumenta de forma expressiva em virtude do aumento drástico da <strong>superfície de contato</strong>.</p>
+            </div>
+
+            <div class="feedback-section">
+              <h5>🔬 Justificativa Científica das Alternativas</h5>
+              <ul class="quiz-justifications">
+                <li class="justification-item correct-item">
+                  <span class="item-tag tag-correct">Alternativa D (Correta)</span>
+                  <p>A fragmentação em escala nanométrica maximiza a área superficial por grama de reagente/catalisador. De acordo com a <strong>Teoria das Colisões</strong>, quanto maior a superfície de contato, maior é o número de choques efetivos por unidade de tempo, aumentando a velocidade da reação.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa A (Incorreta)</span>
+                  <p>A pressão afeta significativamente apenas reações em fase gasosa ao alterar a concentração volumétrica de gases. A nanotecnologia descrita atua na área dos materiais sólidos independentemente de pressões elevadas.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa B (Incorreta)</span>
+                  <p>O enunciado afirma textualmente que o processo <em>"consome menos energia"</em>. Condições de alta temperatura elevariam o gasto energético industrial, o que contraria a vantagem descrita.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa C (Incorreta)</span>
+                  <p>O texto ressalta que o método <em>"gera menores quantidades de resíduos"</em>. O uso de excesso estequiométrico geraria sobras de reagentes e mais resíduos, não sendo o fundamento da nanotecnologia.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa E (Incorreta)</span>
+                  <p>Uma barreira de energia de ativação <em>elevada</em> torna uma reação mais lenta e difícil de ocorrer. Catalisadores atuam justamente pelo princípio oposto: fornecendo um caminho de <em>menor</em> energia de ativação.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="quiz-source">
+              <span class="source-label">🔗 Fonte Oficial Verificável:</span>
+              <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener noreferrer">INEP — Prova Oficial ENEM 2020 (Ciências da Natureza - Caderno 7 Azul, Questão 110) ↗</a>
+            </div>
+
+            <div class="feedback-footer">
+              <button type="button" class="btn-retry-quiz">🔄 Refazer questão</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questão 2 — ENEM PPL 2020 (Catálise e Energia de Ativação) -->
+      <div class="quiz-card reveal" data-correct="A" data-category="cinetica" id="enem-q2">
+        <div class="quiz-meta">
+          <span class="quiz-badge badge-official">🏛️ INEP — ENEM PPL 2020</span>
+          <span class="quiz-meta-tag">📘 Caderno Azul | Questão 111</span>
+          <span class="quiz-meta-tag">⚡ Catálise Enzimática e Energia de Ativação</span>
+        </div>
+        <div class="quiz-question">
+          <p>O peróxido de hidrogênio é um produto secundário do metabolismo celular e apresenta algumas funções úteis, mas, quando em excesso, é prejudicial, gerando radicais que são tóxicos para as células. Para se defender, o organismo vivo utiliza a enzima catalase, que decompõe H₂O₂ em H₂O e O₂. A energia de reação de decomposição, quando na presença e ausência da catalase, está associada ao mecanismo cinético da reação.</p>
+          <p class="question-prompt">Na situação descrita, o organismo utiliza a catalase porque ela:</p>
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-option="A" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">A</span>
+            <span class="option-text">diminui a energia de ativação.</span>
+          </div>
+          <div class="quiz-option" data-option="B" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">B</span>
+            <span class="option-text">permite maior rendimento da reação.</span>
+          </div>
+          <div class="quiz-option" data-option="C" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">C</span>
+            <span class="option-text">diminui o valor da entalpia da reação.</span>
+          </div>
+          <div class="quiz-option" data-option="D" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">D</span>
+            <span class="option-text">consome rapidamente o oxigênio do reagente.</span>
+          </div>
+          <div class="quiz-option" data-option="E" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">E</span>
+            <span class="option-text">reage rapidamente com o peróxido de hidrogênio.</span>
+          </div>
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn-check-quiz" disabled>
+            <span class="btn-check-icon">✓</span> Conferir resposta
+          </button>
+          <span class="quiz-select-hint">Selecione uma alternativa acima para conferir</span>
+        </div>
+        <div class="quiz-feedback">
+          <div class="feedback-status-box">
+            <div class="feedback-header-row">
+              <span class="feedback-icon"></span>
+              <h4 class="feedback-title"></h4>
+            </div>
+            <div class="feedback-official-answer">
+              <span class="official-pill">Gabarito Oficial INEP:</span> <strong>Alternativa A (diminui a energia de ativação)</strong>
+            </div>
+          </div>
+          
+          <div class="feedback-content">
+            <div class="feedback-section">
+              <h5>📖 Resolução Comentada</h5>
+              <p>A enzima <strong>catalase</strong> funciona como um <strong>catalisador biológico</strong>. Em cinética química, o papel fundamental de qualquer catalisador é diminuir a <strong>energia de ativação (Ea)</strong> da reação, estabelecendo uma rota reacional intermediária alternativa de menor barreira energética. Com uma energia de ativação menor, uma fração muito maior de moléculas de H₂O₂ consegue atingir o estado de complexo ativado em temperatura biológica (37 °C), permitindo que a decomposição do peróxido tóxico ocorra em frações de segundo, antes de causar danos oxidativos à célula.</p>
+            </div>
+
+            <div class="feedback-section">
+              <h5>🔬 Justificativa Científica das Alternativas</h5>
+              <ul class="quiz-justifications">
+                <li class="justification-item correct-item">
+                  <span class="item-tag tag-correct">Alternativa A (Correta)</span>
+                  <p>Essa é a definição precisa da função de um catalisador: reduzir a barreira da energia de ativação ($E_a$), acelerando a velocidade em que a reação atinge o equilíbrio sem ser consumido no balanço global.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa B (Incorreta)</span>
+                  <p>Catalisadores alteram a <em>velocidade</em> da reação, mas nunca o <em>rendimento termodinâmico</em> ou a constante de equilíbrio. A quantidade teórica máxima de produtos depende exclusivamente da estequiometria e da termodinâmica.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa C (Incorreta)</span>
+                  <p>A entalpia da reação ($\Delta H = H_{\text{produtos}} - H_{\text{reagentes}}$) é uma função de estado termodinâmica e depende apenas dos estados inicial e final, permanecendo rigorosamente inalterada na presença ou ausência de catalisadores.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa D (Incorreta)</span>
+                  <p>Na reação $2\text{ H}_2\text{O}_2 \rightarrow 2\text{ H}_2\text{O} + \text{O}_2$, o gás oxigênio é gerado como <em>produto</em> liberado, e não consumido como reagente.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa E (Incorreta)</span>
+                  <p>A enzima não é um reagente que é consumido na transformação química; ela atua cataliticamente facilitando a quebra das ligações e regenera-se intacta no final de cada ciclo enzimático.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="quiz-source">
+              <span class="source-label">🔗 Fonte Oficial Verificável:</span>
+              <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener noreferrer">INEP — Prova Oficial ENEM PPL 2020 (Ciências da Natureza - Caderno Azul, Questão 111) ↗</a>
+            </div>
+
+            <div class="feedback-footer">
+              <button type="button" class="btn-retry-quiz">🔄 Refazer questão</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CATEGORIA 2: EQUILÍBRIO QUÍMICO NO ENEM    -->
+    <!-- ========================================== -->
+    <div class="quiz-category-group" data-group="equilibrio">
+      <div class="quiz-category-header reveal">
+        <div class="category-header-title">
+          <span class="category-icon">⚖️</span>
+          <h3>Equilíbrio Químico no ENEM</h3>
+        </div>
+        <span class="category-badge">2 Questões Oficiais Verificadas</span>
+      </div>
+
+      <!-- Questão 3 — ENEM 2024 (Le Chatelier, Hidroxiapatita e pH de Cremes Dentais) -->
+      <div class="quiz-card reveal" data-correct="D" data-category="equilibrio" id="enem-q3">
+        <div class="quiz-meta">
+          <span class="quiz-badge badge-official">🏛️ INEP — ENEM 2024</span>
+          <span class="quiz-meta-tag">📘 Caderno 7 - Azul | Questão 118</span>
+          <span class="quiz-meta-tag">⚖️ Princípio de Le Chatelier e pH / Solubilidade</span>
+        </div>
+        <div class="quiz-question">
+          <p>A hidroxiapatita, Ca₅(PO₄)₃OH, é um mineral constituinte do esmalte dos dentes. Entre as diversas reações que ocorrem no meio bucal, encontram-se em equilíbrio as reações de desmineralização e mineralização da hidroxiapatita em meio aquoso, ilustradas a seguir:</p>
+          <div class="equation" style="margin: 16px 0;">
+            Ca₅(PO₄)₃OH (s) + H⁺ (aq) ⇌ 5 Ca²⁺ (aq) + 3 PO₄³⁻ (aq) + H₂O (l)
+          </div>
+          <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px;"><em>(Sentido direto: desmineralização / Sentido inverso: mineralização)</em></p>
+          <p>A desmineralização está associada à fragilização do esmalte do dente e à formação de cáries. O uso de creme dental pode minimizar a perda da hidroxiapatita. O quadro apresenta o agente de polimento e o pH de alguns cremes dentais comerciais:</p>
+          
+          <div class="quiz-table-wrapper">
+            <table class="quiz-table">
+              <thead>
+                <tr>
+                  <th>Creme dental</th>
+                  <th>Agente de polimento</th>
+                  <th>pH</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>I</strong></td>
+                  <td>Bicarbonato de sódio</td>
+                  <td>9,5</td>
+                </tr>
+                <tr>
+                  <td><strong>II</strong></td>
+                  <td>Carbonato de cálcio</td>
+                  <td>11,0</td>
+                </tr>
+                <tr>
+                  <td><strong>III</strong></td>
+                  <td>Citrato de potássio</td>
+                  <td>7,7</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>IV</strong></td>
+                  <td>Dióxido de silício</td>
+                  <td>6,9</td>
+                </tr>
+                <tr>
+                  <td><strong>V</strong></td>
+                  <td>Fosfato de cálcio</td>
+                  <td>7,3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="quiz-reference">STORGATTO, G. A.; BRAIBANTE, M. E. F.; BRAIBANTE, H. T. S. A química na odontologia. <em>Química Nova na Escola</em>, v. 39, fev. 2017 (adaptado).</p>
+
+          <p class="question-prompt">Considerando o equilíbrio químico envolvido, qual creme dental promove a maior desmineralização do esmalte do dente?</p>
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-option="A" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">A</span>
+            <span class="option-text">I</span>
+          </div>
+          <div class="quiz-option" data-option="B" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">B</span>
+            <span class="option-text">II</span>
+          </div>
+          <div class="quiz-option" data-option="C" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">C</span>
+            <span class="option-text">III</span>
+          </div>
+          <div class="quiz-option" data-option="D" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">D</span>
+            <span class="option-text">IV</span>
+          </div>
+          <div class="quiz-option" data-option="E" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">E</span>
+            <span class="option-text">V</span>
+          </div>
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn-check-quiz" disabled>
+            <span class="btn-check-icon">✓</span> Conferir resposta
+          </button>
+          <span class="quiz-select-hint">Selecione uma alternativa acima para conferir</span>
+        </div>
+        <div class="quiz-feedback">
+          <div class="feedback-status-box">
+            <div class="feedback-header-row">
+              <span class="feedback-icon"></span>
+              <h4 class="feedback-title"></h4>
+            </div>
+            <div class="feedback-official-answer">
+              <span class="official-pill">Gabarito Oficial INEP:</span> <strong>Alternativa D (Creme dental IV)</strong>
+            </div>
+          </div>
+          
+          <div class="feedback-content">
+            <div class="feedback-section">
+              <h5>📖 Resolução Comentada</h5>
+              <p>O processo de desmineralização corresponde ao <strong>sentido direto</strong> (da esquerda para a direita) da equação fornecida. Nesse sentido, os íons <strong>H⁺</strong> atuam como <strong>reagentes</strong> no primeiro membro da equação:</p>
+              <div class="equation" style="margin: 10px 0;">Ca₅(PO₄)₃OH (s) + H⁺ (aq) ⇌ 5 Ca²⁺ (aq) + 3 PO₄³⁻ (aq) + H₂O (l)</div>
+              <p>De acordo com o <strong>Princípio de Le Chatelier</strong>, quando aumentamos a concentração de um reagente, o sistema em equilíbrio se desloca no sentido de consumir essa substância em excesso, isto é, <strong>desloca-se para a direita (formação de produtos)</strong>, dissolvendo a hidroxiapatita (desmineralização).</p>
+              <p>Sabendo que o pH é definido por $\text{pH} = -\log[\text{H}^+]$, quanto <strong>menor o valor do pH</strong>, mais ácida é a solução e <strong>maior é a concentração de íons H⁺</strong> no meio bucal. Analisando a tabela, o creme dental IV tem <strong>pH = 6,9</strong>, sendo o único creme com pH ácido (abaixo de 7,0). Ele fornece a maior concentração de íons H⁺, provocando o maior deslocamento do equilíbrio no sentido direto da desmineralização.</p>
+            </div>
+
+            <div class="feedback-section">
+              <h5>🔬 Justificativa Científica das Alternativas</h5>
+              <ul class="quiz-justifications">
+                <li class="justification-item correct-item">
+                  <span class="item-tag tag-correct">Alternativa D (Correta)</span>
+                  <p>O creme dental IV possui o menor pH (6,9) entre todas as opções. Como menor pH significa maior acidez e maior $[\text{H}^+]$, o aumento desse reagente desloca o equilíbrio para a direita pelo Princípio de Le Chatelier, causando a maior desmineralização do esmalte dentário.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa A (Incorreta)</span>
+                  <p>O creme dental I possui pH 9,5 (alcalino/básico). Em meio básico, os íons $\text{OH}^-$ reagem com $\text{H}^+$, diminuindo sua concentração e favorecendo a mineralização (sentido inverso).</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa B (Incorreta)</span>
+                  <p>O creme dental II possui pH 11,0, o mais elevado da tabela (muito básico). Ele consome os íons $\text{H}^+$, deslocando fortemente o equilíbrio para a esquerda e sendo o que menos desmineraliza o dente.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa C e E (Incorretas)</span>
+                  <p>Os cremes III (pH 7,7) e V (pH 7,3) são levemente alcalinos ($\text{pH} > 7,0$), possuindo concentração de $\text{H}^+$ inferior à do creme IV, promovendo menor desmineralização.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="quiz-source">
+              <span class="source-label">🔗 Fonte Oficial Verificável:</span>
+              <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener noreferrer">INEP — Prova Oficial ENEM 2024 (Ciências da Natureza - Caderno 7 Azul, Questão 118) ↗</a>
+            </div>
+
+            <div class="feedback-footer">
+              <button type="button" class="btn-retry-quiz">🔄 Refazer questão</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questão 4 — ENEM 2020 (Le Chatelier, Cobalto e Efeito da Temperatura) -->
+      <div class="quiz-card reveal" data-correct="D" data-category="equilibrio" id="enem-q4">
+        <div class="quiz-meta">
+          <span class="quiz-badge badge-official">🏛️ INEP — ENEM 2020</span>
+          <span class="quiz-meta-tag">📘 Caderno 7 - Azul | Questão 112</span>
+          <span class="quiz-meta-tag">⚖️ Princípio de Le Chatelier e Temperatura</span>
+        </div>
+        <div class="quiz-question">
+          <p>Para garantir que produtos eletrônicos estejam armazenados de forma adequada antes da venda, algumas empresas utilizam cartões indicadores de umidade nas embalagens desses produtos. Alguns desses cartões contêm um sal de cobalto que muda de cor em presença de água, de acordo com a equação química:</p>
+          <div class="equation" style="margin: 16px 0;">
+            CoCl₂ (s) + 6 H₂O (g) ⇌ CoCl₂ · 6H₂O (s) &nbsp;&nbsp;&nbsp;&nbsp; ΔH &lt; 0<br>
+            <span style="display: inline-block; margin-top: 6px; font-size: 0.88rem; color: var(--electric-blue-light); font-weight: 600;">(azul)</span>
+            <span style="display: inline-block; margin: 0 40px; color: var(--text-muted);">⇌</span>
+            <span style="display: inline-block; margin-top: 6px; font-size: 0.88rem; color: #f472b6; font-weight: 600;">(rosa)</span>
+          </div>
+          <p class="question-prompt">Como você procederia para reutilizar, num curto intervalo de tempo, um cartão que já estivesse com a coloração rosa?</p>
+        </div>
+        <div class="quiz-options">
+          <div class="quiz-option" data-option="A" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">A</span>
+            <span class="option-text">Resfriaria no congelador.</span>
+          </div>
+          <div class="quiz-option" data-option="B" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">B</span>
+            <span class="option-text">Borrifaria com spray de água.</span>
+          </div>
+          <div class="quiz-option" data-option="C" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">C</span>
+            <span class="option-text">Envolveria com papel alumínio.</span>
+          </div>
+          <div class="quiz-option" data-option="D" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">D</span>
+            <span class="option-text">Aqueceria com secador de cabelos.</span>
+          </div>
+          <div class="quiz-option" data-option="E" tabindex="0" role="radio" aria-checked="false">
+            <span class="option-letter">E</span>
+            <span class="option-text">Embrulharia em guardanapo de papel.</span>
+          </div>
+        </div>
+        <div class="quiz-actions">
+          <button type="button" class="btn-check-quiz" disabled>
+            <span class="btn-check-icon">✓</span> Conferir resposta
+          </button>
+          <span class="quiz-select-hint">Selecione uma alternativa acima para conferir</span>
+        </div>
+        <div class="quiz-feedback">
+          <div class="feedback-status-box">
+            <div class="feedback-header-row">
+              <span class="feedback-icon"></span>
+              <h4 class="feedback-title"></h4>
+            </div>
+            <div class="feedback-official-answer">
+              <span class="official-pill">Gabarito Oficial INEP:</span> <strong>Alternativa D (Aqueceria com secador de cabelos)</strong>
+            </div>
+          </div>
+          
+          <div class="feedback-content">
+            <div class="feedback-section">
+              <h5>📖 Resolução Comentada</h5>
+              <p>O cartão encontra-se com a coloração <strong>rosa</strong>, o que significa que o sal está na sua forma hidratada ($\text{CoCl}_2 \cdot 6\text{H}_2\text{O}$), presente no lado direito (produtos). Para que o cartão possa ser <strong>reutilizado</strong> como indicador de umidade, ele precisa voltar a ser <strong>azul</strong> ($\text{CoCl}_2$ anidro), o que exige deslocar o equilíbrio químico no <strong>sentido inverso (para a esquerda)</strong>.</p>
+              <p>A equação mostra que o sentido direto é <strong>exotérmico</strong> ($\Delta H < 0$, liberação de calor). Pela Lei da Termoquímica e pelo <strong>Princípio de Le Chatelier</strong>:</p>
+              <ul>
+                <li>O sentido <strong>direto</strong> libera calor (exotérmico).</li>
+                <li>O sentido <strong>inverso</strong> absorve calor (endotérmico, $\Delta H > 0$).</li>
+              </ul>
+              <p>Um aumento de temperatura favorece o sentido que absorve calor (endotérmico). Portanto, ao <strong>aquecer o cartão com um secador de cabelos</strong>, fornecemos calor e aceleramos a evaporação da água, deslocando o equilíbrio para a esquerda e regenerando a coloração azul do cartão de forma rápida e eficiente.</p>
+            </div>
+
+            <div class="feedback-section">
+              <h5>🔬 Justificativa Científica das Alternativas</h5>
+              <ul class="quiz-justifications">
+                <li class="justification-item correct-item">
+                  <span class="item-tag tag-correct">Alternativa D (Correta)</span>
+                  <p>O aumento de temperatura favorece o sentido endotérmico (inverso), convertendo o sal hidratado rosa de volta ao sal anidro azul. O jato de ar quente do secador ainda ajuda a remover o vapor de água ($\text{H}_2\text{O}_{(g)}$), intensificando o deslocamento para a esquerda em curto tempo.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa A (Incorreta)</span>
+                  <p>Resfriar no congelador diminui a temperatura, o que favorece o sentido exotérmico (direto), mantendo ou aumentando a formação do composto rosa.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa B (Incorreta)</span>
+                  <p>Borrifar spray de água aumenta a quantidade de umidade (reagente da reação direta), deslocando o equilíbrio ainda mais para a direita (rosa).</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa C (Incorreta)</span>
+                  <p>O papel alumínio apenas isola mecanicamente o cartão, sem fornecer calor e sem permitir a rápida eliminação da umidade absorvida.</p>
+                </li>
+                <li class="justification-item wrong-item">
+                  <span class="item-tag tag-wrong">Alternativa E (Incorreta)</span>
+                  <p>O guardanapo de papel absorve umidade de superfícies líquidas, mas não desidrata os cristais do sal hidratado no curto intervalo de tempo solicitado na questão.</p>
+                </li>
+              </ul>
+            </div>
+
+            <div class="quiz-source">
+              <span class="source-label">🔗 Fonte Oficial Verificável:</span>
+              <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener noreferrer">INEP — Prova Oficial ENEM 2020 (Ciências da Natureza - Caderno 7 Azul, Questão 112) ↗</a>
+            </div>
+
+            <div class="feedback-footer">
+              <button type="button" class="btn-retry-quiz">🔄 Refazer questão</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== QUIZ DE REVISÃO ========== -->
+<section class="section" id="quiz-revisao">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-badge">🧠 Revisão Rápida</span>
+      <h2 class="section-title">Quiz de <span class="gradient-text">Revisão</span></h2>
+      <p class="section-subtitle">Teste seus conhecimentos com perguntas rápidas sobre os três módulos.</p>
+    </div>
+
+    <div class="review-quiz-container reveal">
+
+      <!-- Quiz 1 -->
+      <div class="review-quiz-card" data-correct="B">
+        <h4>1. O que a Cinética Química estuda?</h4>
+        <div class="review-options">
+          <div class="review-option" data-option="A">A composição dos átomos</div>
+          <div class="review-option" data-option="B">A velocidade das reações químicas</div>
+          <div class="review-option" data-option="C">A estrutura cristalina dos sólidos</div>
+        </div>
+        <div class="review-feedback">A Cinética Química estuda a velocidade (taxa) com que as reações ocorrem e os fatores que a influenciam.</div>
+      </div>
+
+      <!-- Quiz 2 -->
+      <div class="review-quiz-card" data-correct="A">
+        <h4>2. O que é energia de ativação?</h4>
+        <div class="review-options">
+          <div class="review-option" data-option="A">A energia mínima para que uma colisão seja efetiva</div>
+          <div class="review-option" data-option="B">A energia liberada ao final da reação</div>
+          <div class="review-option" data-option="C">A energia necessária para fundir um metal</div>
+        </div>
+        <div class="review-feedback">A energia de ativação é a barreira energética mínima que os reagentes precisam superar para que a colisão resulte em reação.</div>
+      </div>
+
+      <!-- Quiz 3 -->
+      <div class="review-quiz-card" data-correct="C">
+        <h4>3. No equilíbrio químico, o que acontece?</h4>
+        <div class="review-options">
+          <div class="review-option" data-option="A">As reações param completamente</div>
+          <div class="review-option" data-option="B">Só a reação direta continua</div>
+          <div class="review-option" data-option="C">As velocidades direta e inversa são iguais</div>
+        </div>
+        <div class="review-feedback">No equilíbrio dinâmico, ambas as reações continuam ocorrendo, mas com velocidades iguais, mantendo as concentrações constantes.</div>
+      </div>
+
+      <!-- Quiz 4 -->
+      <div class="review-quiz-card" data-correct="B">
+        <h4>4. O catalisador desloca o equilíbrio?</h4>
+        <div class="review-options">
+          <div class="review-option" data-option="A">Sim, sempre para a direita</div>
+          <div class="review-option" data-option="B">Não, ele apenas acelera o alcance do equilíbrio</div>
+          <div class="review-option" data-option="C">Sim, sempre para a esquerda</div>
+        </div>
+        <div class="review-feedback">O catalisador acelera igualmente as reações direta e inversa, sem alterar a posição do equilíbrio.</div>
+      </div>
+
+      <!-- Quiz 5 -->
+      <div class="review-quiz-card" data-correct="A">
+        <h4>5. Qual o pH da água pura a 25 °C?</h4>
+        <div class="review-options">
+          <div class="review-option" data-option="A">7</div>
+          <div class="review-option" data-option="B">0</div>
+          <div class="review-option" data-option="C">14</div>
+        </div>
+        <div class="review-feedback">A água pura a 25 °C tem pH = 7 (neutro), com [H₃O⁺] = [OH⁻] = 1,0 × 10⁻⁷ mol/L.</div>
+      </div>
+
+      <!-- Quiz 6 -->
+      <div class="review-quiz-card" data-correct="C">
+        <h4>6. pH + pOH é igual a quanto (a 25 °C)?</h4>
+        <div class="review-options">
+          <div class="review-option" data-option="A">7</div>
+          <div class="review-option" data-option="B">10</div>
+          <div class="review-option" data-option="C">14</div>
+        </div>
+        <div class="review-feedback">A 25 °C, a relação fundamental é pH + pOH = 14, derivada do produto iônico da água (Kw = 10⁻¹⁴).</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ========== EQUIPE / INTEGRANTES ========== -->
+<section class="section" id="equipe" style="padding-bottom: 60px;">
+  <div class="container">
+    <div class="team-section reveal">
+      <span class="section-badge" style="margin-bottom: 16px;">👥 Nossa Equipe</span>
+      <h3>Trabalho desenvolvido por</h3>
+
+      <div class="team-group-name">Grupo de Química</div>
+
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-avatar">
+            <img src="robert.jpg" alt="Foto de Robert" style="object-position: 42% 16%; transform: scale(1.45); transform-origin: 43% 18%;">
+          </div>
+          <div class="member-name">Robert</div>
+          <div class="member-role">Estudante</div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">
+            <img src="ana-julia.jpg" alt="Foto de Ana Julia">
+          </div>
+          <div class="member-name">Ana Julia</div>
+          <div class="member-role">Estudante</div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">
+            <img src="daniel.jpg" alt="Foto de Daniel" style="object-position: center 52%; transform: scale(1.25); transform-origin: center 52%;">
+          </div>
+          <div class="member-name">Daniel</div>
+          <div class="member-role">Estudante</div>
+        </div>
+        <div class="team-member">
+          <div class="member-avatar">
+            <img src="samanta.jpg" alt="Foto de Samanta">
+          </div>
+          <div class="member-name">Samanta</div>
+          <div class="member-role">Estudante</div>
+        </div>
+        <div class="team-member team-member-michele">
+          <div class="member-avatar">
+            <img src="michele.jpg" alt="Foto de Michele" style="object-position: 48% 60%; transform: scale(2.2); transform-origin: 48% 60%;">
+          </div>
+          <div class="member-name">Michele</div>
+          <div class="member-role">Estudante</div>
+        </div>
+      </div>
+
+      <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 16px;">Instituto Federal — Disciplina de Química</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="container">
+    <p class="footer-brand">⚗️ QUIMI<span class="highlight">LAB</span></p>
+    <p>Química em Movimento — Plataforma educacional interativa</p>
+    <p style="margin-top: 8px;">Cinética Química • Equilíbrio Químico • Equilíbrio Iônico e pH</p>
+    <p style="margin-top: 16px; font-size: 0.8rem;">Desenvolvido como trabalho escolar — Instituto Federal</p>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" aria-label="Voltar ao topo">↑</button>
+
+<!-- Scripts -->
+<script src="script.js"></script>
+
+</body>
+</html>
